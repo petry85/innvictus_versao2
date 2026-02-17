@@ -428,12 +428,13 @@ footer {
 
 .nav-links li{ margin:.75rem 0; }
    
-.telefone-contato{
-  text-decoration: none;
-  color: var(--branco);
+.telefone-contato a {
+  color: var(--branco) !important;
+  text-decoration: none !important;
 }
   /*#servicos, #resultados {
     background-image: none !important;
   }*/
 }
+
 
