@@ -1,0 +1,434 @@
+/* ==========================
+   RESET / BASE
+========================== */
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ==========================
+   VARIÁVEIS
+========================== */
+
+:root {
+  --azul-escuro: #001F3F;
+  --azul-secundario: #0A1F4F;
+  --verde: #045e4c;
+  --branco: #FFFFFF;
+}
+
+/* ==========================
+   BODY
+========================== */
+
+body {
+  margin: 0;
+  font-family: Roboto, sans-serif;
+  background: url('img/Fundo_innvictus_2.png') center / cover no-repeat;
+  color: var(--branco);
+}
+
+@media(min-width:1024px){
+  body{
+    background-attachment: fixed;
+  }
+}
+
+li { list-style: none; }
+
+/* ==========================
+   NAVBAR
+========================== */
+
+.navbar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--azul-secundario);
+  padding: 1rem 2rem;
+  z-index: 1000;
+}
+
+
+.logo img {
+  height: 70px;
+}
+
+.nav-links {
+  display: flex;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  padding: .5rem 1rem;
+  border-radius: 6px;
+}
+
+.nav-links a:hover {
+  background: rgba(255,255,255,.2);
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 2rem;
+  background: none;
+  border: none;
+  color: var(--branco);
+  cursor: pointer;
+}
+
+/* ==========================
+   HERO
+========================== */
+
+.hero{
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,31,63,.75);
+  
+}
+
+.hero * {
+  position: relative;
+}
+
+.hero h2 {
+  font-size: 3.5rem;
+}
+
+.hero p {
+  font-size: 1.6rem;
+  max-width: 700px;
+  margin:auto;
+}
+
+.btn {
+  background: var(--verde);
+  padding: 1rem 2rem;
+  display: inline-block;
+  margin-top:2rem;
+  color:white;
+  text-decoration:none;
+  border-radius:6px;
+}
+
+/* ==========================
+   SECTIONS
+========================== */
+
+.section {
+  position: relative;
+  margin: auto;
+  text-align: center;
+  padding: 5rem 2rem;
+  width: 100%;
+  line-height: 1.6;
+  overflow: hidden;
+}
+
+
+.section-bg {
+  position: relative;
+  background-size:cover;
+  background-position:center;
+}
+
+.section-bg::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,31,63,.85);
+}
+
+.section-bg > * {
+  position:relative;
+}
+
+h2 {
+  color: var(--verde);
+}
+
+/* ==========================
+   BOXES
+========================== */
+
+.box,
+.box-servico,
+.box-metodo,
+.card-resultado {
+  box-shadow:0 10px 25px rgba(0,0,0,.25);
+  border-radius:12px;
+  padding:2rem;
+  height:100%;
+}
+
+/* ==========================
+   QUEM SOMOS COM BACKGROUND
+========================== */
+
+.quem-somos {
+  background: url('img/quem-somos.jpg') center/cover no-repeat;
+}
+
+.quem-somos::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background: rgba(0,31,63,.85);
+}
+
+.quem-somos > * {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* ==========================
+   ESSÊNCIA
+========================== */
+
+.essencia {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:2rem;
+}
+
+/* ==========================
+   SERVIÇOS / METODOLOGIA / RESULTADOS
+========================== */
+
+.grade-servicos,
+.grade-metodologia,
+.grade-resultados {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:2rem;
+}
+
+
+.box-servico,
+.card-resultado {
+  background:var(--verde);
+}
+
+.box-metodo,
+.box {
+  background:var(--azul-escuro);
+  border:2px solid var(--verde);
+}
+
+/* ==========================
+   CONTATO
+========================== */
+
+.contato ul li a i {
+  text-decoration: none;
+  color: var(--branco);
+  justify-content: center;
+}
+
+.contato-links {
+  
+  display:flex;
+  justify-content:center;
+  gap:2rem;
+  font-size:2rem;
+}
+
+.telefone-contato {
+  display:flex;
+  justify-content:center;
+  gap:1rem;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer {
+  background:var(--azul-escuro);
+  text-align:center;
+  padding:1rem;
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:768px){
+/* Navbar e logo */
+  .logo { height: 40px; }
+  .navbar { height: 60px; }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    margin-top: 0px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--azul-secundario);
+    padding: 1rem 0;
+    z-index: 999;
+    text-align: center;
+  }
+  .nav-links.active { display: flex; }
+  .menu-toggle { display: block; }
+  .nav-links a { padding: 0.5rem 1rem; }
+  .nav-links li { margin: 0.5rem; }
+
+.hero h2 {font-size:2rem;}
+.hero p {font-size:1.1rem;}
+
+/*.nav-links{
+  display:none;
+}*/
+
+.section-bg{
+  padding:2rem 1rem;
+}
+
+}
+
+/* ==========================
+   H2 RESULTADOS - FUNDO TRANSPARENTE
+========================== */
+
+.titulo-resultados {
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--verde);
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  display: inline-block;
+  width: auto;
+  margin: 0 auto 3rem auto;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  backdrop-filter: blur(6px);
+}
+
+/* ==========================
+   H2 RESULTADOS - FUNDO TRANSPARENTE
+========================== */
+
+.titulo-resultados, .titulo-servico,.titulo-quemsomos,.titulo-metodologia {
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--verde);
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  display: inline-block;
+  width: auto;
+  margin: 0 auto 3rem auto;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  backdrop-filter: blur(6px);
+}
+
+/* ==========================
+   SOMBRA BRANCA - CARDS SERVIÇOS
+========================== */
+
+/* .box-servico {
+  box-shadow:
+    0 0 25px rgba(255,255,255,0.35),
+    0 10px 25px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+} */
+
+/* efeito hover (desktop) */
+/* .box-servico:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 35px rgba(255,255,255,0.6),
+    0 15px 35px rgba(0,0,0,0.4);
+} */
+
+
+/* ==========================
+   IMAGENS DOS SERVIÇOS
+========================== */
+
+.box-servico img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  display: block;
+  box-shadow:
+    0 0 25px rgba(255,255,255,0.35),
+    0 10px 25px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ==========================
+   BACKGROUNDS RESPONSIVOS
+========================== */
+
+.hero,
+#servicos,
+#resultados {
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+  /*.hero,
+  #servicos,
+  #resultados {
+    background-size: contain;
+    background-position: top center;
+    min-height: auto;
+    padding: 4rem 1rem;
+  }
+    */
+  .hero,
+  #servicos,
+  #resultados {
+    background-size: cover;
+    background-position: center;
+    min-height: auto;
+    padding: 4rem 1rem;
+  }
+  .menu-toggle{ display:block; }
+  .nav-links{
+  display:none;
+  position:absolute;
+  top:100%;
+  left:0;
+  width:100%;
+  flex-direction:column;
+  background:var(--azul-secundario);
+}
+
+.nav-links.active{ display:flex; }
+
+.nav-links li{ margin:.75rem 0; }
+
+  /*#servicos, #resultados {
+    background-image: none !important;
+  }*/
+}
