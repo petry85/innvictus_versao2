@@ -427,8 +427,13 @@ footer {
 .nav-links.active{ display:flex; }
 
 .nav-links li{ margin:.75rem 0; }
-
+   
+.telefone-contato{
+  text-decoration: none;
+  color: var(--branco);
+}
   /*#servicos, #resultados {
     background-image: none !important;
   }*/
 }
+
