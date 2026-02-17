@@ -135,6 +135,10 @@ li { list-style: none; }
   border-radius:6px;
 }
 
+.mobile-break {
+  display: none;
+}
+
 /* ==========================
    SECTIONS
 ========================== */
@@ -424,10 +428,14 @@ footer {
   background:var(--azul-secundario);
 }
 
+ .mobile-break {
+    display: block;
+  }
+
 .nav-links.active{ display:flex; }
 
 .nav-links li{ margin:.75rem 0; }
-   
+
 .telefone-contato a {
   color: var(--branco) !important;
   text-decoration: none !important;
@@ -435,6 +443,6 @@ footer {
   /*#servicos, #resultados {
     background-image: none !important;
   }*/
+
+
 }
-
-

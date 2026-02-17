@@ -1,61 +1,53 @@
-document.addEventListener("DOMContentLoaded", () => {
+// ================================
+// SCROLL SUAVE + FECHAR MENU
+// ================================
 
-  /* ======================
-     MENU HAMBURGER
-  ====================== */
+const navLinks = document.querySelector('.nav-links');
 
-  const toggle = document.querySelector('.menu-toggle');
-  const navLinks = document.querySelector('.nav-links');
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
 
-  toggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('active');
-    toggle.setAttribute('aria-expanded', isOpen);
-  });
+    const target = document.querySelector(this.getAttribute('href'));
 
-  // Fecha menu ao clicar em link
-  document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('active');
-      toggle.setAttribute('aria-expanded', false);
-    });
-  });
-
-  // Fecha menu ao clicar fora
-  document.addEventListener('click', e => {
-    if (!e.target.closest('.navbar')) {
-      navLinks.classList.remove('active');
-      toggle.setAttribute('aria-expanded', false);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
     }
+
+    // Fecha menu mobile após clique
+    navLinks.classList.remove('active');
   });
+});
 
-  /* ======================
-     SCROLL SUAVE
-  ====================== */
 
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  });
+// ================================
+// MENU HAMBURGER
+// ================================
 
-  /* ======================
-     CONTADORES
-  ====================== */
+const toggle = document.querySelector('.menu-toggle');
+
+toggle.addEventListener('click', () => {
+  const isExpanded = navLinks.classList.toggle('active');
+  toggle.setAttribute('aria-expanded', isExpanded);
+});
+
+
+// ================================
+// CONTADORES (% ou dias)
+// ================================
+
+document.addEventListener("DOMContentLoaded", () => {
 
   const counters = document.querySelectorAll(".contador");
 
-  const animateCounter = el => {
+  const animateCounter = (el) => {
 
     if(el.classList.contains("done")) return;
 
     el.classList.add("done");
 
     const target = Number(el.dataset.target);
-    const isDias = el.textContent.toLowerCase().includes("dias");
+    const type = el.dataset.type || "percent"; // default %
 
     const duration = 1500;
     const startTime = performance.now();
@@ -65,7 +57,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const progress = Math.min((time - startTime) / duration, 1);
       const value = Math.floor(progress * target);
 
-      el.textContent = isDias ? `${value} dias` : `${value}%`;
+      if(type === "dias"){
+        el.textContent = value + " dias";
+      } else {
+        el.textContent = value + "%";
+      }
 
       if(progress < 1){
         requestAnimationFrame(update);
